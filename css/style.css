@@ -6,16 +6,24 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
+/* Fix full height issue */
+html, body {
+    height: 100%;
+}
+
 body {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    background: #f5f7fb; /* light gray background for page */
+    background: #f5f7fb;
+}
+
+main {
+    flex: 1;
 }
 
 /* ==================== Header ==================== */
 header.top-header {
-    background-color: #2ecc71 !important; /* green */
+    background-color: #2ecc71 !important; /* SAME GREEN */
     color: white !important;
     display: flex;
     justify-content: space-between;
@@ -33,58 +41,48 @@ header.top-header {
     font-size: 14px;
 }
 
-/* ==================== Layout ==================== */
-.container {
-    display: flex;
-    flex: 1;
-    background: #f5f7fb;
-}
-
 /* ==================== Sidebar ==================== */
 aside.sidebar {
-    width: 220px;
-    background-color: #1f3c88 !important; /* deep blue */
+    background-color: #1f3c88 !important;
+    min-height: 100vh;
     padding-top: 30px;
     display: flex;
     flex-direction: column;
 }
 
 aside.sidebar a {
-    color: white !important;
-    padding: 15px 25px;
+    color: white;
+    display: block;
+    padding: 12px 20px;
     text-decoration: none;
-    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
 }
 
 aside.sidebar a:hover {
-    background-color: #162d66 !important;
-    padding-left: 30px;
+    background-color: #162d66;
 }
 
 aside.sidebar a.active {
-    font-weight: bold;
-}
-
-/* ==================== Main Content ==================== */
-.content {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px;
-    background: #f5f7fb;
+    background-color: #162d66;
+    border-left: 4px solid #2ecc71;
 }
 
 /* ==================== Cards ==================== */
 .card {
     width: 100%;
-    max-width: 600px; /* card won’t be too large */
-    padding: 30px;
+    max-width: 500px;
+    padding: 20px;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     background-color: white !important;
+    text-align: center;
 }
 
+.container-fluid {
+    padding: 0;
+}
 /* ==================== Forms ==================== */
 .form-grid {
     display: grid;
@@ -94,10 +92,16 @@ aside.sidebar a.active {
 
 input, select, textarea {
     width: 100%;
-    padding: 8px;
+    padding: 6px;
     margin-top: 5px;
     border-radius: 6px;
     border: 1px solid #ccc;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #2ecc71;
+    box-shadow: 0 0 5px rgba(46, 204, 113, 0.5);
+    outline: none;
 }
 
 /* ==================== Buttons ==================== */
@@ -105,13 +109,12 @@ button, .primary-btn, .danger-btn {
     border: none;
     cursor: pointer;
     font-weight: bold;
-    transition: 0.3s;
     border-radius: 8px;
     text-decoration: none;
 }
 
 .primary-btn {
-    background-color: #3498db;
+    background-color: #3498db; /* SAME BLUE BUTTON */
     color: white;
     padding: 12px 25px;
 }
@@ -130,29 +133,22 @@ button, .primary-btn, .danger-btn {
     background-color: #c0392b;
 }
 
-/* Logout page buttons side by side */
-.card .primary-btn,
-.card .danger-btn {
-    display: inline-block;  /* side by side */
-    margin: 0 10px;         /* horizontal spacing */
-    text-align: center;
+/* Logout buttons spacing */
+.btn-group {
+    gap: 10px;
+}
+
+.card .btn {
+    min-width: 140px;
 }
 
 /* ==================== Products ==================== */
-.product-grid {
-    display: flex;
-    gap: 60px;
-    justify-content: center;
-    margin-top: 30px;
-    flex-wrap: wrap;
-}
-
 .product-card {
     width: 280px;
 }
 
 .product-card:hover {
-    transform: translate(-8px);
+    transform: translateY(-6px);
     box-shadow: 0 15px 25px rgba(0,0,0,0.15);
 }
 
@@ -181,23 +177,17 @@ th, td {
 
 /* ==================== Footer ==================== */
 footer {
-    background-color: #111 !important;
+    background-color: #111 !important; /* SAME BLACK */
     color: white !important;
     text-align: center;
     padding: 15px;
+    margin-top: auto;
 }
 
-/* ==================== Misc / Forms ==================== */
+/* ==================== Misc ==================== */
 .gender-field {
     display: flex;
     flex-direction: column;
-}
-
-.radio-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 5px;
 }
 
 .login-link {
@@ -241,14 +231,19 @@ footer {
     max-width: 600px;
 }
 
+/* ==================== Validation ==================== */
+.input-error {
+    border: 2px solid #e74c3c !important;
+}
+
+.input-success {
+    border: 2px solid #2ecc71 !important;
+}
+
 /* ==================== Responsive ==================== */
 @media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-    }
 
     .sidebar {
-        width: 100%;
         flex-direction: row;
         justify-content: space-around;
         padding: 10px 0;
@@ -258,13 +253,7 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .product-grid {
-        gap: 20px;
-    }
-
-    /* Logout page buttons remain side by side on mobile */
-    .card .primary-btn,
-    .card .danger-btn {
-        margin: 10px 5px 0 5px;
+    .product-card {
+        width: 100%;
     }
 }
